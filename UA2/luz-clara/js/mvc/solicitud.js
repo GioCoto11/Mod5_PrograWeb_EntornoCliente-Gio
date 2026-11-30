@@ -1,40 +1,45 @@
-//solicitud.js - El formulario crea reservas (final de contacto.html)
-//El <form> que esta dentro de <section id="solicitud">
+// solicitud.js - El formulario crea reservas (final de contacto.html)
+
+// El <form> que está dentro de <section id="solicitud">
 const formulario = document.querySelector("#solicitud form");
-//la lista Tipo sesion select id="tipo"
+// La lista «Tipo de sesión» (<select id="tipo">)
 const tipoSesion = document.getElementById("tipo");
-//OBJETO que funciona como tabla de precios
-const precioTipo = { retrato: 45000, producto: 30000, evento: 120000 };
-//crea un texto de ayuda
+// Precio de cada tipo; los nombres son los value de las <option>
+const preciosTipo = { retrato: 45000, producto: 30000, evento: 120000 };
+
+// PARTE A · Texto de ayuda con el precio, debajo de la lista
 const ayudaTipo = document.createElement("small");
-//le coloca una clase para que se visualice igual a las ayudas del formulario
+// La clase CSS de los textos de ayuda del formulario
 ayudaTipo.className = "campo-ayuda";
-//agregar al selector padre
+// Se agrega al padre del select (el <p class="campo">)
 tipoSesion.parentElement.append(ayudaTipo);
-//callback
-tipoSesion.addEventListener("chance", () => {
+// "change": la persona eligió otra opción de la lista
+tipoSesion.addEventListener("change", () => {
+  // Precio de la opción elegida (undefined si es «Seleccione…»)
   const precio1 = preciosTipo[tipoSesion.value];
   if (precio1 === undefined) {
-    ayudaTipo.textContent = ""; //sin el precio se borra la ayuda
-    return;
+    ayudaTipo.textContent = "";   // sin precio: se borra la ayuda
+    return;                        // y termina el callback
   }
-  ayudaTipo.textContent = `Desde ¢${precio1.toLocaleString("es-CR")}`;
+  ayudaTipo.textContent = `Desde ₡${precio1.toLocaleString("es-CR")}`;
 });
 
-//Submit se pulsa para enviar solicitud
+// PARTE B · "submit": se pulsó «Enviar solicitud» (formulario válido)
 formulario.addEventListener("submit", (evento) => {
-  //cancelar el envio normal
+  // Cancela el envío normal: la página NO se recarga
   evento.preventDefault();
+  // El nombre escrito, sin espacios al inicio ni al final
   const cliente1 = document.getElementById("nombre").value.trim();
-  //el value de la opcion elegida
+  // value de la opción (retrato…) y su texto visible (Retrato…)
   const tipo = tipoSesion.value;
-  //texto de la opcion elegida
   const servicio = tipoSesion.selectedOptions[0].textContent;
-  //registra la reserva reservas.reserva, llama al controlador y crea la reserva y se la pasa al modelo
+  // reservas: el CONTROLADOR creado en reservas.js (S9)
+  // CONTROLADOR · reservar: crea la Reserva y se la pasa al MODELO
   reservas.reservar(cliente1, servicio, preciosTipo[tipo]);
-  //redibuja la lista. el controlador le entrega al modelo y el modelo a la vista
+  // CONTROLADOR · actualizar: toma los datos del MODELO y los
+  // entrega a la VISTA (mostrar y mostrarIngresos)
   reservas.actualizar();
-  formulario.reset(); //limpia el formulario para la proxima solicitud
-  //borrar la ayuda de precio
+  // Deja el formulario vacío y borra la ayuda del precio
+  formulario.reset();
   ayudaTipo.textContent = "";
 });
