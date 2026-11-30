@@ -1,5 +1,5 @@
 //vista.js - VISTA: Muestra los datos (por ahora en consola)
-class VsitaReservas {
+class VistaReservas {
   //la clase de la vista. No tiene contructor porque no necesita guardar datos propios. JS le pone uno vacío.
   mostrar(lista) {
     lista.forEach((r, i) => {
