@@ -1,17 +1,42 @@
-// vistas.js - VISTA: Muestra los datos (por ahora en consola)
+// vista.js - VISTA: muestra las reservas dentro de contacto.html (S10)
+// MVC: la VISTA no decide nada. Sus métodos los llama el CONTROLADOR
+// (controlador.js · método actualizar) con datos del MODELO (modelo.js).
 class VistaReservas {
-  //la clase de la vista. No tiene constructor porque no necesita guardar datos propiois. js le pone uno vacio
+  // mostrar(lista): lo llama el CONTROLADOR en actualizar() así:
+  //   this.vista.mostrar(this.modelo.lista)
+  // lista = el vector de reservas del MODELO (clase Reservas)
   mostrar(lista) {
-    lista.forEach((r, i) => {
-      //i es la posicion (r, i) dos parametros del callback
-      //forEach entrega el elemneto (r) y su posicion (i) que empieza en cero
-      console.log(`${i + 1}. ${r.cliente}. ${r.servicio}`); //r.cliente . r.servicio son propiedades de cada reserva. La vista solo lee datos, no los cambia.
+    // El <ol id="lista-reservas"> que se agregó a contacto.html
+    const ol = document.getElementById("lista-reservas");
+    // Vacía el <ol> para no repetir reservas al actualizar
+    ol.innerHTML = "";
+    // r: cada reserva (objeto Reserva creado en el CONTROLADOR)
+    lista.forEach((r) => {
+      // Crea un <li> nuevo (todavía fuera de la página)
+      const li = document.createElement("li");
+      // Su texto: cliente y servicio (propiedades del objeto Reserva)
+      li.textContent = `${r.cliente} · ${r.servicio}`;
+      // Lo agrega al final del <ol>: ahora se ve en la página
+      ol.append(li);
     });
   }
+  // mostrarIngresos(monto): lo llama el CONTROLADOR en actualizar():
+  //   this.vista.mostrarIngresos(this.modelo.ingresos())
+  // monto = lo que calcula el método ingresos() del MODELO
   mostrarIngresos(monto) {
-    console.log(`Ingresos: ₡${monto.toLocaleString("es-CR")}`);
+    const p = document.getElementById("ingresos");
+    // 113000 → "113 000" (formato de Costa Rica)
+    const m = monto.toLocaleString("es-CR");
+    // innerHTML porque lleva la etiqueta <strong> (negrita)
+    p.innerHTML = `Ingresos: <strong>₡${m}</strong>`;
   }
+  // error(texto): lo llama el CONTROLADOR en reservar() cuando el
+  // MODELO rechaza la reserva (this.modelo.agregar devolvió false)
   error(texto) {
-    console.error(texto); //mensaje en rojo
+    const aviso = document.getElementById("aviso-reservas");
+    // textContent: solo texto, en la página
+    aviso.textContent = texto;
+    // y también en rojo en la consola, para quien programa
+    console.error(texto);
   }
 }

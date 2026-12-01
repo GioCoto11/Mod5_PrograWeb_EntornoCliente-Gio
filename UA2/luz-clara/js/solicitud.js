@@ -33,11 +33,8 @@ formulario.addEventListener("submit", (evento) => {
   // value de la opción (retrato…) y su texto visible (Retrato…)
   const tipo = tipoSesion.value;
   const servicio = tipoSesion.selectedOptions[0].textContent;
-  // reservas: el CONTROLADOR creado en reservas.js (S9)
-  // CONTROLADOR · reservar: crea la Reserva y se la pasa al MODELO
+  // Se le pide al CONTROLADOR (S9) que reserve y que actualice la vista
   reservas.reservar(cliente1, servicio, preciosTipo[tipo]);
-  // CONTROLADOR · actualizar: toma los datos del MODELO y los
-  // entrega a la VISTA (mostrar y mostrarIngresos)
   reservas.actualizar();
   // Deja el formulario vacío y borra la ayuda del precio
   formulario.reset();
