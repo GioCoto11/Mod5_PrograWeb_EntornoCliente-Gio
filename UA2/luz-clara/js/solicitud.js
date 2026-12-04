@@ -37,9 +37,6 @@ formulario.addEventListener("submit", (evento) => {
   reservas.reservar(cliente1, servicio, preciosTipo[tipo]);
   reservas.actualizar();
   reservas.guardar();
-  // Deja el formulario vacío y borra la ayuda del precio
-  formulario.reset();
-  ayudaTipo.textContent = "";
 });
 
 //PARTE C:(S15) Al cargar la página recupere las reservasr guardada
