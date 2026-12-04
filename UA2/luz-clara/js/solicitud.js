@@ -18,8 +18,8 @@ tipoSesion.addEventListener("change", () => {
   // Precio de la opción elegida (undefined si es «Seleccione…»)
   const precio1 = preciosTipo[tipoSesion.value];
   if (precio1 === undefined) {
-    ayudaTipo.textContent = "";   // sin precio: se borra la ayuda
-    return;                        // y termina el callback
+    ayudaTipo.textContent = ""; // sin precio: se borra la ayuda
+    return; // y termina el callback
   }
   ayudaTipo.textContent = `Desde ₡${precio1.toLocaleString("es-CR")}`;
 });
@@ -40,3 +40,9 @@ formulario.addEventListener("submit", (evento) => {
   formulario.reset();
   ayudaTipo.textContent = "";
 });
+
+//PARTE C:(S15) Al cargar la página recupere las reservasr guardada
+if (reservas.cargar()) {
+  reservas.actualizar(); //la VISTA muestra las guardadas
+  console.log("Reservas recuperadas de localStorage");
+}
